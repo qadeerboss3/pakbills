@@ -1,0 +1,19 @@
+# OS & Editor temporary files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+.vscode/
+.idea/
+
+# Local environment or build artifacts (if added later)
+.env
+dist/
+build/
+node_modules/
+
+├── .gitignore   # Ignores OS, editor, and local/build files
+├── LICENSE      # MIT open-source license
+├── README.md    # Project overview and usage notes
+└── index.html   # Single-page bill checker, estimator & blog guides
