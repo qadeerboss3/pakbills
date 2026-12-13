@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>All-in-One Online Bill Checker, PDF Download & 12-Month History Pakistan</title>
+    <meta name="description" content="1-Click Duplicate Bill Checker, PDF Download & 11-12 Months Previous Bill History for K-Electric, LESCO, MEPCO, SEPCO, FESCO, IESCO, SSGC, SNGPL, PTCL & Water bills in Pakistan.">
+    <meta name="keywords" content="duplicate bill check pakistan, 12 months bill history ke, ssgc previous bill history, lesco duplicate bill pdf, electricity bill calculator pakistan, ptcl bill history">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="All-in-One Utility Bill Checker & 12-Month History Pakistan">
+    <meta property="og:description" content="Check & download duplicate bills in 1 click, view 11-12 months billing history, and calculate estimated electricity & gas bills.">
+    <meta property="og:type" content="website">
+
+    <!-- JSON-LD Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "PakBills - 1-Click Utility Bill Checker & History Portal",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "description": "Free online tool to check duplicate Electricity, Gas, Water, and Internet bills, access 12-month billing history, and calculate bill estimates in Pakistan.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "PKR"
+      }
+    }
+    </script>
+
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --secondary: #1d4ed8;
+            --accent: #f59e0b;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px; }
+        .logo span { color: var(--accent); }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 1.1rem;
+            font-size: 0.92rem;
+            font-weight: 500;
+        }
+
+        nav a:hover { color: var(--accent); }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            text-align: center;
+            padding: 2.2rem 1rem 4.2rem;
+        }
+
+        .hero h1 { font-size: 1.85rem; margin-bottom: 0.5rem; }
+        .hero p { color: #cbd5e1; max-width: 650px; margin: 0 auto; font-size: 0.96rem; }
+
+        .container {
+            max-width: 920px;
+            margin: -2.8rem auto 3rem;
+            padding: 0 1rem;
+        }
+
+        /* Main Mode Switcher */
+        .mode-switcher {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.6rem;
+            background: rgba(255,255,255,0.15);
+            padding: 0.4rem;
+            border-radius: 14px;
+            margin-bottom: 1rem;
+            backdrop-filter: blur(6px);
+        }
+
+        .mode-btn {
+            padding: 0.85rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            cursor: pointer;
+            background: transparent;
+            color: white;
+            transition: all 0.2s;
+        }
+
+        .mode-btn.active {
+            background: white;
+            color: var(--primary-dark);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .tool-card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 1.8rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+            border: 1px solid var(--border);
+        }
+
+        .tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tab-btn {
+            padding: 0.75rem 0.4rem;
+            border: 1px solid var(--border);
+            background: #f1f5f9;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: var(--text);
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .form-group { margin-bottom: 1.1rem; }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+            font-size: 0.9rem;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 0.82rem 1rem;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        select:focus, input:focus { border-color: var(--primary); }
+
+        .helper-text {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-top: 0.3rem;
+        }
+
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.9rem;
+        }
+
+        /* Action Buttons Grid */
+        .action-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1.2fr;
+            gap: 0.6rem;
+            margin-top: 0.5rem;
+        }
+
+        .btn-action {
+            padding: 0.9rem 0.7rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-align: center;
+        }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); }
+
+        .btn-pdf { background: #dc2626; color: white; }
+        .btn-pdf:hover { background: #b91c1c; }
+
+        .btn-history { background: #1e293b; color: white; }
+        .btn-history:hover { background: #0f172a; }
+
+        .btn-submit {
+            width: 100%;
+            padding: 0.95rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.02rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 0.4rem;
+        }
+
+        .btn-submit:hover { background: var(--primary-dark); }
+
+        /* Estimator Result Box */
+        .result-box {
+            margin-top: 1.5rem;
+            background: #f0fdfa;
+            border: 1.5px solid #99f6e4;
+            border-radius: 12px;
+            padding: 1.3rem;
+            display: none;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ccfbf1;
+            padding-bottom: 0.8rem;
+            margin-bottom: 0.8rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .total-amount { font-size: 1.7rem; font-weight: 800; color: var(--primary-dark); }
+
+        .slab-badge {
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .breakdown-table { width: 100%; font-size: 0.9rem; border-collapse: collapse; }
+        .breakdown-table td { padding: 0.35rem 0; color: #334155; }
+        .breakdown-table td:last-child { text-align: right; font-weight: 600; }
+
+        .warning-alert {
+            margin-top: 0.8rem;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 0.7rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #1e293b;
+            color: white;
+            padding: 1rem 1.4rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 1000;
+            font-size: 0.92rem;
+            border-left: 4px solid var(--accent);
+            max-width: 360px;
+        }
+
+        /* Saved Bills */
+        .saved-section {
+            margin-top: 1.8rem;
+            padding-top: 1.4rem;
+            border-top: 1px dashed var(--border);
+        }
+
+        .saved-section h3 { font-size: 1.05rem; margin-bottom: 0.9rem; }
+
+        .saved-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 0.8rem;
+        }
+
+        .saved-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            padding: 0.85rem;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .saved-info strong { display: block; font-size: 0.92rem; }
+        .saved-info span { font-size: 0.78rem; color: var(--muted); }
+
+        .saved-actions { display: flex; gap: 4px; flex-wrap: wrap; }
+        .saved-actions button {
+            padding: 0.38rem 0.55rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .btn-check-mini { background: var(--primary); color: white; }
+        .btn-hist-mini { background: #1e293b; color: white; }
+        .btn-del-mini { background: #fee2e2; color: #dc2626; }
+
+        /* Blog & FAQ Sections */
+        .section-block { margin-top: 3rem; }
+        .section-title { font-size: 1.45rem; margin-bottom: 0.35rem; color: var(--text); }
+        .section-sub { color: var(--muted); margin-bottom: 1.4rem; font-size: 0.92rem; }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.1rem;
+        }
+
+        .blog-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.3rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .blog-tag {
+            display: inline-block;
+            background: #ccfbf1;
+            color: var(--primary-dark);
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            margin-bottom: 0.55rem;
+        }
+
+        .blog-card h3 { font-size: 1.05rem; margin-bottom: 0.45rem; }
+        .blog-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.9rem; }
+        .read-more { color: var(--primary); font-weight: 600; font-size: 0.86rem; }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 200;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 700px;
+            margin: 3rem auto;
+            padding: 2rem;
+            border-radius: 16px;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1.2rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--muted);
+        }
+
+        .modal-body h2 { margin-bottom: 1rem; color: var(--primary-dark); }
+        .modal-body p, .modal-body li { margin-bottom: 0.75rem; color: #334155; }
+        .modal-body ul { padding-left: 1.2rem; }
+
+        .faq-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.05rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .faq-item h4 { margin-bottom: 0.35rem; color: var(--primary-dark); }
+        .faq-item p { font-size: 0.9rem; color: var(--muted); }
+
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 2rem 1rem;
+            font-size: 0.86rem;
+            margin-top: 4rem;
+        }
+
+        /* Print / Save PDF Styling for Bill Estimator */
+        @media print {
+            body * { visibility: hidden; }
+            #resultBox, #resultBox * { visibility: visible; }
+            #resultBox {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                border: 2px solid #000;
+                background: #fff;
+            }
+            .no-print { display: none !important; }
+        }
+
+        @media (max-width: 680px) {
+            .tabs { grid-template-columns: repeat(2, 1fr); }
+            .row-2 { grid-template-columns: 1fr; }
+            .action-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 1.45rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Pak<span>Bills</span>.pk</div>
+        <nav>
+            <a href="#mainTool">1-Click Bill</a>
+            <a href="#guides">Guides</a>
+            <a href="#faq">FAQs</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>1-Click Utility Bill Checker, PDF & 12-Month History</h1>
+        <p>Instant duplicate bill view, direct PDF print/download, and 11–12 months previous billing record for Electricity, Gas, Water & Internet.</p>
+    </section>
+
+    <main class="container" id="mainTool">
+        <!-- Mode Switcher -->
+        <div class="mode-switcher">
+            <button class="mode-btn active" id="modeCheckBtn" onclick="switchMode('checker')">🧾 1-Click Bill & History</button>
+            <button class="mode-btn" id="modeCalcBtn" onclick="switchMode('calculator')">🧮 Bill Estimator (Units)</button>
+        </div>
+
+        <!-- SECTION 1: 1-CLICK DUPLICATE BILL + PDF + 11-MONTH HISTORY -->
+        <div class="tool-card" id="checkerPanel">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchCategory('electricity', this)">⚡ Electricity</button>
+                <button class="tab-btn" onclick="switchCategory('gas', this)">🔥 Gas</button>
+                <button class="tab-btn" onclick="switchCategory('water', this)">💧 Water</button>
+                <button class="tab-btn" onclick="switchCategory('internet', this)">🌐 Internet</button>
+            </div>
+
+            <div class="form-group">
+                <label for="providerSelect">Select Company / Provider</label>
+                <select id="providerSelect" onchange="updateHelperText()"></select>
+            </div>
+
+            <div class="row-2">
+                <div class="form-group">
+                    <label for="consumerId">Reference Number / Consumer ID</label>
+                    <input type="text" id="consumerId" placeholder="Enter Reference or Account Number">
+                    <div class="helper-text" id="helperText">Enter 14-digit Reference Number without spaces.</div>
+                </div>
+                <div class="form-group">
+                    <label for="billLabel">Save As (For Future 1-Click)</label>
+                    <input type="text" id="billLabel" placeholder="e.g. Home, Shop">
+                </div>
+            </div>
+
+            <!-- 3 Dedicated 1-Click Buttons -->
+            <div class="action-grid">
+                <button class="btn-action btn-primary" onclick="executeBillAction('view')">🔍 1-Click View Bill</button>
+                <button class="btn-action btn-pdf" onclick="executeBillAction('pdf')">📄 Download PDF</button>
+                <button class="btn-action btn-history" onclick="executeBillAction('history')">📅 11-Month History</button>
+            </div>
+
+            <!-- Saved Bills List -->
+            <div class="saved-section" id="savedSection" style="display:none;">
+                <h3>📌 Saved Consumer IDs (Instant 1-Click Access)</h3>
+                <div class="saved-grid" id="savedGrid"></div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: BILL ESTIMATOR CALCULATOR -->
+        <div class="tool-card" id="calculatorPanel" style="display:none;">
+            <div class="row-2">
+                <div class="form-group">
+                    <label for="calcUtility">Utility Type</label>
+                    <select id="calcUtility" onchange="toggleCalcFields()">
+                        <option value="electricity">⚡ Electricity (KE / WAPDA DISCOs)</option>
+                        <option value="gas">🔥 Sui Gas (SSGC / SNGPL)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="consumerCategory">Consumer Category</label>
+                    <select id="consumerCategory">
+                        <option value="protected">Protected (Up to 200 Units / Low Gas)</option>
+                        <option value="unprotected">Unprotected (Standard Domestic)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row-2">
+                <div class="form-group">
+                    <label for="unitsInput" id="unitsLabel">Consumed Electricity Units (kWh)</label>
+                    <input type="number" id="unitsInput" placeholder="e.g. 185" min="1">
+                    <div class="helper-text" id="calcHint">Subtract Previous Reading from Present Reading on your meter.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="customRate">Custom Per-Unit Rate (Optional)</label>
+                    <input type="number" id="customRate" placeholder="Leave blank for Govt slab rate" step="0.1">
+                    <div class="helper-text">Test a specific per-unit rate if needed.</div>
+                </div>
+            </div>
+
+            <button class="btn-submit" onclick="calculateEstimatedBill()">🧮 Calculate Estimated Bill</button>
+
+            <!-- Calculation Output + PDF Download -->
+            <div class="result-box" id="resultBox">
+                <div class="result-header">
+                    <div>
+                        <div style="font-size:0.85rem; color:var(--muted);">Estimated Total Payable</div>
+                        <div class="total-amount" id="estTotal">Rs. 0</div>
+                    </div>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                        <span class="slab-badge" id="estSlabBadge">Slab Info</span>
+                        <button class="btn-action btn-pdf no-print" style="padding:0.45rem 0.8rem; font-size:0.8rem;" onclick="window.print()">📄 Save PDF</button>
+                    </div>
+                </div>
+
+                <table class="breakdown-table" id="breakdownTable"></table>
+                <div id="slabWarning"></div>
+            </div>
+        </div>
+
+        <!-- SEO Blog & Guides Section -->
+        <section class="section-block" id="guides">
+            <h2 class="section-title">Latest Utility Guides & Bill Saving Tips</h2>
+            <p class="section-sub">Helpful guides on downloading PDF bills, checking 12-month history, and avoiding high tariff slabs.</p>
+            <div class="blog-grid" id="blogGrid"></div>
+        </section>
+
+        <!-- SEO FAQ Section -->
+        <section class="section-block" id="faq">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-item">
+                <h4>How do I download my duplicate bill as a PDF in 1 click?</h4>
+                <p>Enter your Reference Number / Consumer ID and click the red <strong>Download PDF</strong> button. For WAPDA/PITC companies (LESCO, MEPCO, SEPCO, FESCO, IESCO, etc.), your printable bill opens immediately—press <strong>Ctrl + P</strong> (or Tap Share -> Print -> Save as PDF on mobile) to save it.</p>
+            </div>
+            <div class="faq-item">
+                <h4>How can I check my previous 11 to 12 months bill history?</h4>
+                <p>Click the <strong>11-Month History</strong> button after entering your Consumer ID. On PITC bills, the 12-month unit & payment history table is printed on the lower section of the bill; for K-Electric, SSGC, SNGPL, and PTCL, it takes you straight to their official billing history portal.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Why does crossing 200 units increase the electricity bill so much?</h4>
+                <p>Consumers who stay at or below 200 units for 6 consecutive months receive Protected rates. Crossing 200 units even once shifts the connection to Unprotected rates for the next 6 months.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Article Modal -->
+    <div class="modal" id="blogModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <footer>
+        <p>&copy; 2026 PakBills Utility Portal. Disclaimer: We provide instant 1-click access to official utility billing & history portals across Pakistan.</p>
+    </footer>
+
+    <script>
+        /* =====================================================================
+           TARIFF CONFIGURATION (NEPRA & OGRA Rates)
+           ===================================================================== */
+        const TARIFF_CONFIG = {
+            electricity: {
+                tvFee: 35,
+                gstPercent: 0.18,
+                dutyPercent: 0.015,
+                fcaPerUnit: 1.50,
+                protectedSlabs: [
+                    { max: 100, rate: 11.69 },
+                    { max: 200, rate: 14.16 }
+                ],
+                unprotectedSlabs: [
+                    { max: 100, rate: 23.59 },
+                    { max: 200, rate: 30.07 },
+                    { max: 300, rate: 34.26 },
+                    { max: 400, rate: 39.15 },
+                    { max: 500, rate: 41.36 },
+                    { max: 600, rate: 42.78 },
+                    { max: 700, rate: 43.92 },
+                    { max: Infinity, rate: 48.84 }
+                ]
+            },
+            gas: {
+                gstPercent: 0.18,
+                protectedFixed: 400,
+                unprotectedFixed: 1000,
+                protectedSlabs: [
+                    { max: 0.25, rate: 760 },
+                    { max: 0.50, rate: 950 },
+                    { max: 0.60, rate: 1140 },
+                    { max: 0.90, rate: 1520 }
+                ],
+                unprotectedSlabs: [
+                    { max: 0.25, rate: 1900 },
+                    { max: 0.60, rate: 2660 },
+                    { max: 1.00, rate: 3420 },
+                    { max: 1.50, rate: 4560 },
+                    { max: 2.00, rate: 6080 },
+                    { max: 3.00, rate: 9120 },
+                    { max: 4.00, rate: 12160 },
+                    { max: Infinity, rate: 14800 }
+                ]
+            }
+        };
+
+        // Utility Providers Database with Direct Bill URL, Printable PDF URL & 12-Month History URL
+        const providers = {
+            electricity: [
+                {
+                    id: 'ke',
+                    name: 'K-Electric (Karachi)',
+                    type: 'copy',
+                    url: 'https://www.ke.com.pk/customer-services/bill-history/',
+                    historyUrl: 'https://www.ke.com.pk/customer-services/bill-history/',
+                    hint: 'Enter 13-digit Account Number. (KE portal shows both Current Bill & 12-Month History)'
+                },
+                {
+                    id: 'lesco',
+                    name: 'LESCO (Lahore)',
+                    type: 'pitc',
+                    url: 'https://bill.pitc.com.pk/lescobill/general?refno=',
+                    historyUrl: 'https://bill.pitc.com.pk/lescobill/general?refno=',
+                    hint: '14-digit Reference Number (1-Click opens Bill + 12-Month History table).'
+                },
+                {
+                    id: 'mepco',
+                    name: 'MEPCO (Multan)',
+                    type: 'pitc',
+                    url: 'https://bill.pitc.com.pk/mepcobill/general?refno=',
+                    historyUrl: 'https://bill.pitc.com.pk/mepcobill/general?refno=',
+                    hint: '14-digit Reference Number (1-Click opens Bill + 12-Month History table).'
+                },
+                {
+                    id: 'sepco',
+                    name: 'SEPCO (Sukkur)',
+                    type: 'pitc',
+                    url: 'https://bill.pitc.com.pk/sepcobill/general?refno=',
+                    historyUrl: 'https://bill.pitc.com.pk/sepcobill/general?refno=',
+                    hint: '14-digit Reference Number (1-Click opens Bill + 12-Month History table).'
+                },
+                {
+                    id: 'hesco',
+                    name: 'HESCO (Hyderabad)',
+                    type: 'pitc',
+                    url: 'https://bill.pitc.com.pk/hescobill/general?refno=',
+                    historyUrl: 'https://bill.pitc.com.pk/hescobill/general?refno=',
+                    hint: '14-digit Reference Number (1-Click opens Bill + 12-Month History table).'
+                },
+                {
+                    id: 'fesco',
+                    name: 'FESCO (Faisalabad)',
+                    type: 'pitc',
+                    url: 'https://bill.pitc.com.pk/fescobill/general?refno=',
+                    historyUrl: 'https://bill.pitc.com.pk/fescobill/general?refno=',
+                    hint: '14-digit Reference Number (1-Click opens Bill + 12-Month History table).'
+                },
+                {
+                    id: 'iesco',
+                    name: 'IESCO (Islamabad)',
+                    type: 'pitc',
+                    url: 'https://bill.pitc.com.pk/iescobill/general?refno=',
+                    historyUrl: 'https://bill.pitc.com.pk/iescobill/general?refno=',
+                    hint: '14-digit Reference Number (1-Click opens Bill + 12-Month History table).'
+                },
+                {
+                    id: 'gepco',
+                    name: 'GEPCO (Gujranwala)',
+                    type: 'pitc',
+                    url: 'https://bill.pitc.com.pk/gepcobill/general?refno=',
+                    historyUrl: 'https://bill.pitc.com.pk/gepcobill/general?refno=',
+                    hint: '14-digit Reference Number (1-Click opens Bill + 12-Month History table).'
+                },
+                {
+                    id: 'pesco',
+                    name: 'PESCO (Peshawar)',
+                    type: 'pitc',
+                    url: 'https://bill.pitc.com.pk/pescobill/general?refno=',
+                    historyUrl: 'https://bill.pitc.com.pk/pescobill/general?refno=',
+                    hint: '14-digit Reference Number (1-Click opens Bill + 12-Month History table).'
+                },
+                {
+                    id: 'qesco',
+                    name: 'QESCO (Quetta)',
+                    type: 'pitc',
+                    url: 'https://bill.pitc.com.pk/qescobill/general?refno=',
+                    historyUrl: 'https://bill.pitc.com.pk/qescobill/general?refno=',
+                    hint: '14-digit Reference Number (1-Click opens Bill + 12-Month History table).'
+                }
+            ],
+            gas: [
+                {
+                    id: 'ssgc',
+                    name: 'SSGC (Sui Southern - Sindh & Balochistan)',
+                    type: 'copy',
+                    url: 'https://viewbill.ssgc.com.pk/web/',
+                    historyUrl: 'https://www.ssgc.com.pk/web/?page_id=111',
+                    hint: '10-digit Customer Number (Auto-copied to clipboard for instant paste).'
+                },
+                {
+                    id: 'sngpl',
+                    name: 'SNGPL (Sui Northern - Punjab & KPK)',
+                    type: 'copy',
+                    url: 'https://www.sngpl.com.pk/web/index.jsp?mdids=85',
+                    historyUrl: 'https://www.sngpl.com.pk/web/index.jsp?mdids=85',
+                    hint: '11-digit Account ID (Auto-copied to clipboard for instant paste).'
+                }
+            ],
+            water: [
+                {
+                    id: 'kwsb',
+                    name: 'KWSC / KWSB (Karachi Water)',
+                    type: 'copy',
+                    url: 'https://www.kwsc.gos.pk/online-duplicate-bill',
+                    historyUrl: 'https://www.kwsc.gos.pk/online-duplicate-bill',
+                    hint: '11-digit Consumer Number (Auto-copied to clipboard).'
+                },
+                {
+                    id: 'wasal',
+                    name: 'WASA Lahore',
+                    type: 'copy',
+                    url: 'https://duplicatebill.wasa.punjab.gov.pk/',
+                    historyUrl: 'https://duplicatebill.wasa.punjab.gov.pk/',
+                    hint: '8-digit Account Number (Auto-copied to clipboard).'
+                },
+                {
+                    id: 'wasar',
+                    name: 'WASA Rawalpindi',
+                    type: 'copy',
+                    url: 'https://wasarwp.punjab.gov.pk/duplicate_bill',
+                    historyUrl: 'https://wasarwp.punjab.gov.pk/duplicate_bill',
+                    hint: 'Consumer Number (Auto-copied to clipboard).'
+                },
+                {
+                    id: 'wasaf',
+                    name: 'WASA Faisalabad',
+                    type: 'copy',
+                    url: 'https://wasafaisalabad.gop.pk/Home/DuplicateBill',
+                    historyUrl: 'https://wasafaisalabad.gop.pk/Home/DuplicateBill',
+                    hint: 'Consumer ID (Auto-copied to clipboard).'
+                }
+            ],
+            internet: [
+                {
+                    id: 'ptcl',
+                    name: 'PTCL Landline / Broadband / Flash Fiber',
+                    type: 'copy',
+                    url: 'https://dbill.ptcl.net.pk/PTCLSearchInvoice.aspx',
+                    historyUrl: 'https://dbill.ptcl.net.pk/PTCLSearchInvoice.aspx',
+                    hint: '10-digit Account ID (Auto-copied; PTCL portal shows past invoices too).'
+                },
+                {
+                    id: 'nayatel',
+                    name: 'Nayatel Fiber',
+                    type: 'copy',
+                    url: 'https://customer.nayatel.com/',
+                    historyUrl: 'https://customer.nayatel.com/',
+                    hint: 'Nayatel User ID (Auto-copied to clipboard).'
+                },
+                {
+                    id: 'stormfiber',
+                    name: 'StormFiber',
+                    type: 'copy',
+                    url: 'https://my.stormfiber.com/',
+                    historyUrl: 'https://my.stormfiber.com/',
+                    hint: 'StormFiber Account ID (Auto-copied to clipboard).'
+                }
+            ]
+        };
+
+        // SEO Blog Posts
+        const blogPosts = [
+            {
+                tag: "PDF & History Guide",
+                title: "How to Download 12 Months Previous Electricity & Gas Bills in PDF",
+                excerpt: "Need old utility bills for bank loans, visa applications, or landlord verification? Here is how to get 11-12 months billing records.",
+                content: `
+                    <h2>How to Access 11–12 Months Previous Utility Bills</h2>
+                    <p>Whether you are applying for a bank account, visa, or verifying past payments, downloading previous bills is simple:</p>
+                    <ul>
+                        <li><strong>WAPDA / PITC Consumers (LESCO, MEPCO, SEPCO, FESCO, IESCO, HESCO):</strong> Every duplicate bill automatically includes a <strong>12-Month Billing & Reading History</strong> table at the bottom showing units consumed, bill amount, and payment status for the past year.</li>
+                        <li><strong>K-Electric Consumers:</strong> Click our <em>11-Month History</em> button to open KE's official Bill History portal where you can download individual PDFs for the last 12 months.</li>
+                        <li><strong>How to Save as PDF:</strong> Once your bill opens, press <strong>Ctrl + P</strong> on PC (or tap <strong>Share → Print → Save as PDF</strong> on Android/iPhone).</li>
+                    </ul>
+                `
+            },
+            {
+                tag: "Electricity Guide",
+                title: "How to Reduce K-Electric & WAPDA Bill: Protected vs Unprotected Slabs",
+                excerpt: "Crossing 200 units by just 1 unit can double your electricity bill for the next 6 months. Learn how to stay in the protected slab.",
+                content: `
+                    <h2>Protected vs Unprotected Electricity Slabs in Pakistan</h2>
+                    <p>Many consumers are shocked when their electricity bill suddenly jumps from Rs. 3,000 to Rs. 9,000. This happens due to the <strong>200-unit Protected Category rule</strong>.</p>
+                    <ul>
+                        <li><strong>Protected Consumers:</strong> If your electricity usage stays at or below 200 units consistently for 6 months, you receive heavily subsidized rates.</li>
+                        <li><strong>The 201-Unit Trap:</strong> If you consume even 201 units in a single month, you lose Protected status for the next 6 consecutive months.</li>
+                        <li><strong>Pro Tip:</strong> Use our Bill Estimator above to test 200 units vs 201 units to see the exact difference!</li>
+                    </ul>
+                `
+            },
+            {
+                tag: "Consumer Rights",
+                title: "How to Fix Overbilling or Wrong Meter Reading Online in Pakistan",
+                excerpt: "Got an inflated bill with wrong meter units? Follow this step-by-step method to file a complaint and get a corrected bill.",
+                content: `
+                    <h2>Steps to Correct Wrong Meter Reading</h2>
+                    <p>Before paying an inflated bill, match the <strong>Present Reading</strong> printed on your duplicate bill with your actual meter:</p>
+                    <ul>
+                        <li><strong>Step 1:</strong> Take a clear photo of your meter showing the current reading and serial number.</li>
+                        <li><strong>Step 2:</strong> Download your duplicate bill from our tool above.</li>
+                        <li><strong>Step 3:</strong> Call 118 (Electricity) or 1199 (Gas) with your meter photo to get the bill corrected before the due date.</li>
+                    </ul>
+                `
+            }
+        ];
+
+        let currentCategory = 'electricity';
+
+        window.onload = () => {
+            populateProviders('electricity');
+            renderSavedBills();
+            renderBlogs();
+        };
+
+        // Switch between Checker and Estimator
+        function switchMode(mode) {
+            const checkerPanel = document.getElementById('checkerPanel');
+            const calculatorPanel = document.getElementById('calculatorPanel');
+            const modeCheckBtn = document.getElementById('modeCheckBtn');
+            const modeCalcBtn = document.getElementById('modeCalcBtn');
+
+            if (mode === 'checker') {
+                checkerPanel.style.display = 'block';
+                calculatorPanel.style.display = 'none';
+                modeCheckBtn.classList.add('active');
+                modeCalcBtn.classList.remove('active');
+            } else {
+                checkerPanel.style.display = 'none';
+                calculatorPanel.style.display = 'block';
+                modeCalcBtn.classList.add('active');
+                modeCheckBtn.classList.remove('active');
+            }
+        }
+
+        // 1-Click Action Handler (View Bill, Download PDF, or 11-Month History)
+        function executeBillAction(actionType, savedCat = null, savedProvId = null, savedNum = null) {
+            const cat = savedCat || currentCategory;
+            const provId = savedProvId || document.getElementById('providerSelect').value;
+            const rawNum = savedNum || document.getElementById('consumerId').value;
+            const label = document.getElementById('billLabel').value.trim();
+
+            const cleanNum = rawNum.replace(/[\s-]/g, '').trim();
+
+            if (!cleanNum) {
+                showToast("⚠️ Please enter your Reference Number or Consumer ID first.");
+                return;
+            }
+
+            const provider = providers[cat].find(p => p.id === provId);
+            if (!provider) return;
+
+            // Auto-save ID for future 1-click access
+            if (!savedNum) {
+                saveBillToLocal(cat, provider.id, provider.name, cleanNum, label || provider.name.split(' ')[0]);
+            }
+
+            const targetBaseUrl = (actionType === 'history') ? provider.historyUrl : provider.url;
+
+            if (provider.type === 'pitc') {
+                const fullUrl = targetBaseUrl + encodeURIComponent(cleanNum);
+                if (actionType === 'pdf') {
+                    showToast("📄 Opening printable bill — Press Ctrl+P or Share > Save as PDF!");
+                } else if (actionType === 'history') {
+                    showToast("📅 Opening bill — Check the 12-Month Billing History table at the bottom!");
+                } else {
+                    showToast("✅ Opening your duplicate bill in 1 click...");
+                }
+                window.open(fullUrl, '_blank');
+            } else {
+                // Copy ID to clipboard & open target portal immediately
+                navigator.clipboard.writeText(cleanNum).catch(() => {});
+                if (actionType === 'pdf') {
+                    showToast(`📋 ID "${cleanNum}" copied! Paste on portal & click Print / Download PDF.`);
+                } else if (actionType === 'history') {
+                    showToast(`📋 ID "${cleanNum}" copied! Opening 11–12 Months Bill History portal...`);
+                } else {
+                    showToast(`📋 ID "${cleanNum}" copied! Paste on the official portal.`);
+                }
+                window.open(targetBaseUrl, '_blank');
+            }
+        }
+
+        // Calculator Field Labels
+        function toggleCalcFields() {
+            const util = document.getElementById('calcUtility').value;
+            const unitsLabel = document.getElementById('unitsLabel');
+            const unitsInput = document.getElementById('unitsInput');
+            const calcHint = document.getElementById('calcHint');
+
+            if (util === 'electricity') {
+                unitsLabel.textContent = 'Consumed Electricity Units (kWh)';
+                unitsInput.placeholder = 'e.g. 185';
+                unitsInput.step = '1';
+                calcHint.textContent = 'Subtract Previous Reading from Present Reading on your meter.';
+            } else {
+                unitsLabel.textContent = 'Consumed Gas Volume (HM3)';
+                unitsInput.placeholder = 'e.g. 0.75';
+                unitsInput.step = '0.01';
+                calcHint.textContent = 'Find HM3 consumed on your SSGC/SNGPL bill (1 HM3 = 100 cubic meters).';
+            }
+            document.getElementById('resultBox').style.display = 'none';
+        }
+
+        // Bill Estimation Logic
+        function calculateEstimatedBill() {
+            const util = document.getElementById('calcUtility').value;
+            let category = document.getElementById('consumerCategory').value;
+            const units = parseFloat(document.getElementById('unitsInput').value);
+            const customRate = parseFloat(document.getElementById('customRate').value);
+
+            if (!units || units <= 0) {
+                showToast('⚠️ Please enter valid consumed units.');
+                return;
+            }
+
+            let baseCost = 0;
+            let fixedCharges = 0;
+            let total = 0;
+            let slabInfo = '';
+            let warningHtml = '';
+
+            if (util === 'electricity') {
+                const cfg = TARIFF_CONFIG.electricity;
+                if (units > 200 && category === 'protected') {
+                    category = 'unprotected';
+                    warningHtml = `<div class="warning-alert">⚠️ <strong>Protected Status Lost:</strong> Since units exceed 200, NEPRA automatically applies Unprotected slab rates!</div>`;
+                } else if (units >= 180 && units <= 200 && category === 'protected') {
+                    warningHtml = `<div class="warning-alert">💡 <strong>Alert:</strong> You are very close to the 200-unit limit. Crossing 200 units will nearly double your bill!</div>`;
+                }
+
+                if (customRate > 0) {
+                    baseCost = units * customRate;
+                    slabInfo = `Custom Rate @ Rs. ${customRate}/unit`;
+                } else {
+                    const slabs = category === 'protected' ? cfg.protectedSlabs : cfg.unprotectedSlabs;
+                    let appliedRate = slabs[slabs.length - 1].rate;
+                    for (let s of slabs) {
+                        if (units <= s.max) {
+                            appliedRate = s.rate;
+                            break;
+                        }
+                    }
+                    baseCost = units * appliedRate;
+                    slabInfo = `${category.toUpperCase()} (@ Rs. ${appliedRate}/unit)`;
+                }
+
+                const fcaCost = units * cfg.fcaPerUnit;
+                const duty = baseCost * cfg.dutyPercent;
+                const gst = (baseCost + fcaCost + duty) * cfg.gstPercent;
+                fixedCharges = cfg.tvFee;
+                total = baseCost + fcaCost + duty + gst + fixedCharges;
+
+                document.getElementById('breakdownTable').innerHTML = `
+                    <tr><td>Cost of Electricity (${units} Units)</td><td>Rs. ${Math.round(baseCost).toLocaleString()}</td></tr>
+                    <tr><td>Est. Fuel Adjustment (FCA)</td><td>Rs. ${Math.round(fcaCost).toLocaleString()}</td></tr>
+                    <tr><td>GST (18%) + Electricity Duty</td><td>Rs. ${Math.round(gst + duty).toLocaleString()}</td></tr>
+                    <tr><td>PTV License Fee</td><td>Rs. ${fixedCharges}</td></tr>
+                `;
+            } else {
+                const cfg = TARIFF_CONFIG.gas;
+                if (units > 0.9 && category === 'protected') {
+                    category = 'unprotected';
+                    warningHtml = `<div class="warning-alert">⚠️ <strong>Non-Protected Slab:</strong> Gas usage above 0.9 HM3 falls into the Non-Protected slab.</div>`;
+                }
+
+                if (customRate > 0) {
+                    baseCost = units * customRate;
+                    slabInfo = `Custom Rate @ Rs. ${customRate}/HM3`;
+                } else {
+                    const slabs = category === 'protected' ? cfg.protectedSlabs : cfg.unprotectedSlabs;
+                    let appliedRate = slabs[slabs.length - 1].rate;
+                    for (let s of slabs) {
+                        if (units <= s.max) {
+                            appliedRate = s.rate;
+                            break;
+                        }
+                    }
+                    baseCost = units * appliedRate;
+                    slabInfo = `${category.toUpperCase()} Gas Slab`;
+                }
+
+                fixedCharges = category === 'protected' ? cfg.protectedFixed : cfg.unprotectedFixed;
+                const gst = (baseCost + fixedCharges) * cfg.gstPercent;
+                total = baseCost + fixedCharges + gst;
+
+                document.getElementById('breakdownTable').innerHTML = `
+                    <tr><td>Gas Consumption Charges (${units} HM3)</td><td>Rs. ${Math.round(baseCost).toLocaleString()}</td></tr>
+                    <tr><td>Fixed Meter / Service Charges</td><td>Rs. ${fixedCharges.toLocaleString()}</td></tr>
+                    <tr><td>General Sales Tax (18% GST)</td><td>Rs. ${Math.round(gst).toLocaleString()}</td></tr>
+                `;
+            }
+
+            document.getElementById('estTotal').textContent = `Rs. ${Math.round(total).toLocaleString()}`;
+            document.getElementById('estSlabBadge').textContent = slabInfo;
+            document.getElementById('slabWarning').innerHTML = warningHtml;
+            document.getElementById('resultBox').style.display = 'block';
+        }
+
+        function switchCategory(category, btn) {
+            currentCategory = category;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            populateProviders(category);
+        }
+
+        function populateProviders(category) {
+            const select = document.getElementById('providerSelect');
+            select.innerHTML = '';
+            providers[category].forEach(p => {
+                const option = document.createElement('option');
+                option.value = p.id;
+                option.textContent = p.name;
+                select.appendChild(option);
+            });
+            updateHelperText();
+        }
+
+        function updateHelperText() {
+            const selectedId = document.getElementById('providerSelect').value;
+            const provider = providers[currentCategory].find(p => p.id === selectedId);
+            document.getElementById('helperText').textContent = provider ? provider.hint : '';
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 5000);
+        }
+
+        function saveBillToLocal(category, providerId, providerName, number, label) {
+            let saved = JSON.parse(localStorage.getItem('pakBillsSaved') || '[]');
+            const exists = saved.some(item => item.number === number && item.providerId === providerId);
+            if (!exists) {
+                saved.unshift({ category, providerId, providerName, number, label });
+                if (saved.length > 8) saved.pop();
+                localStorage.setItem('pakBillsSaved', JSON.stringify(saved));
+                renderSavedBills();
+            }
+        }
+
+        function renderSavedBills() {
+            const saved = JSON.parse(localStorage.getItem('pakBillsSaved') || '[]');
+            const section = document.getElementById('savedSection');
+            const grid = document.getElementById('savedGrid');
+
+            if (saved.length === 0) {
+                section.style.display = 'none';
+                return;
+            }
+
+            section.style.display = 'block';
+            grid.innerHTML = '';
+
+            saved.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'saved-card';
+                card.innerHTML = `
+                    <div class="saved-info">
+                        <strong>${item.label} (${item.providerName.split(' ')[0]})</strong>
+                        <span>ID: ${item.number}</span>
+                    </div>
+                    <div class="saved-actions">
+                        <button class="btn-check-mini" onclick="executeBillAction('view', '${item.category}', '${item.providerId}', '${item.number}')">Bill</button>
+                        <button class="btn-hist-mini" onclick="executeBillAction('history', '${item.category}', '${item.providerId}', '${item.number}')">11M</button>
+                        <button class="btn-del-mini" onclick="deleteSaved(${index})">✕</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function deleteSaved(index) {
+            let saved = JSON.parse(localStorage.getItem('pakBillsSaved') || '[]');
+            saved.splice(index, 1);
+            localStorage.setItem('pakBillsSaved', JSON.stringify(saved));
+            renderSavedBills();
+        }
+
+        function renderBlogs() {
+            const grid = document.getElementById('blogGrid');
+            grid.innerHTML = '';
+            blogPosts.forEach((post, index) => {
+                const card = document.createElement('article');
+                card.className = 'blog-card';
+                card.onclick = () => openModal(index);
+                card.innerHTML = `
+                    <span class="blog-tag">${post.tag}</span>
+                    <h3>${post.title}</h3>
+                    <p>${post.excerpt}</p>
+                    <span class="read-more">Read Full Guide &rarr;</span>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openModal(index) {
+            document.getElementById('modalBody').innerHTML = blogPosts[index].content;
+            document.getElementById('blogModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('blogModal').style.display = 'none';
+        }
+
+        window.onclick = function(e) {
+            if (e.target === document.getElementById('blogModal')) closeModal();
+        }
+    </script>
+</body>
+</html>
