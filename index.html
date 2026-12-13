@@ -679,12 +679,14 @@
         const providers = {
             electricity: [
                 {
-                    id: 'ke',
-                    name: 'K-Electric (Karachi)',
-                    type: 'copy',
-                    url: 'https://www.ke.com.pk/customer-services/bill-history/',
-                    historyUrl: 'https://www.ke.com.pk/customer-services/bill-history/',
-                    hint: 'Enter 13-digit Account Number. (KE portal shows both Current Bill & 12-Month History)'
+                    {
+    id: 'ke',
+    name: 'K-Electric (Karachi)',
+    type: 'copy',
+    url: 'https://ke.com.pk/bills-e-payments/',
+    historyUrl: 'https://ke.com.pk/bills-e-payments/',
+    hint: 'Enter your 13-digit K-Electric Account Number. Your ID will be copied automatically.'
+},
                 },
                 {
                     id: 'lesco',
