@@ -359,6 +359,28 @@
         .section-title { font-size: 1.45rem; margin-bottom: 0.35rem; color: var(--text); }
         .section-sub { color: var(--muted); margin-bottom: 1.4rem; font-size: 0.92rem; }
 
+        .filter-pill {
+            padding: 0.4rem 0.85rem;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--muted);
+            transition: all 0.2s;
+        }
+        .filter-pill.active, .filter-pill:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .blog-meta {
+            font-size: 0.76rem;
+            color: var(--muted);
+            margin-bottom: 0.5rem;
+        }
+
         .blog-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
@@ -448,7 +470,6 @@
             margin-top: 4rem;
         }
 
-        /* Print / Save PDF Styling for Bill Estimator */
         @media print {
             body * { visibility: hidden; }
             #resultBox, #resultBox * { visibility: visible; }
@@ -477,7 +498,7 @@
         <div class="logo">Pak<span>Bills</span>.pk</div>
         <nav>
             <a href="#mainTool">1-Click Bill</a>
-            <a href="#guides">Guides</a>
+            <a href="#guides">Blog</a>
             <a href="#faq">FAQs</a>
         </nav>
     </header>
@@ -588,10 +609,21 @@
             </div>
         </div>
 
-        <!-- SEO Blog & Guides Section -->
+        <!-- Upgraded SEO Blog & Articles Section -->
         <section class="section-block" id="guides">
-            <h2 class="section-title">Latest Utility Guides & Bill Saving Tips</h2>
-            <p class="section-sub">Helpful guides on downloading PDF bills, checking 12-month history, and avoiding high tariff slabs.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:1rem;">
+                <div>
+                    <h2 class="section-title">Utility Blog, Guides & Latest Updates</h2>
+                    <p class="section-sub" style="margin-bottom:0;">Step-by-step guides on bill slabs, taxes, new connections, and saving money.</p>
+                </div>
+                <div id="blogFilters" style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button class="filter-pill active" onclick="filterBlogs('All', this)">All Posts</button>
+                    <button class="filter-pill" onclick="filterBlogs('Electricity', this)">Electricity</button>
+                    <button class="filter-pill" onclick="filterBlogs('Gas', this)">Gas</button>
+                    <button class="filter-pill" onclick="filterBlogs('Guides', this)">Guides</button>
+                </div>
+            </div>
+
             <div class="blog-grid" id="blogGrid"></div>
         </section>
 
@@ -613,7 +645,7 @@
         </section>
     </main>
 
-    <!-- Article Modal -->
+    <!-- Article Reader Modal -->
     <div class="modal" id="blogModal">
         <div class="modal-content">
             <button class="close-modal" onclick="closeModal()">&times;</button>
@@ -675,227 +707,107 @@
             }
         };
 
-        // Utility Providers Database with Direct Bill URL, Printable PDF URL & 12-Month History URL
+        // Utility Providers Database
         const providers = {
             electricity: [
-                {
-                    
-    id: 'ke',
-    name: 'K-Electric (Karachi)',
-    type: 'copy',
-    url: 'https://ke.com.pk/bills-e-payments/',
-    historyUrl: 'https://ke.com.pk/bills-e-payments/',
-    hint: 'Enter your 13-digit K-Electric Account Number. Your ID will be copied automatically.'
-
-                },
-                {
-                    id: 'lesco',
-                    name: 'LESCO (Lahore)',
-                    type: 'pitc',
-                    url: 'https://bill.pitc.com.pk/lescobill/general?refno=',
-                    historyUrl: 'https://bill.pitc.com.pk/lescobill/general?refno=',
-                    hint: '14-digit Reference Number (1-Click opens Bill + 12-Month History table).'
-                },
-                {
-                    id: 'mepco',
-                    name: 'MEPCO (Multan)',
-                    type: 'pitc',
-                    url: 'https://bill.pitc.com.pk/mepcobill/general?refno=',
-                    historyUrl: 'https://bill.pitc.com.pk/mepcobill/general?refno=',
-                    hint: '14-digit Reference Number (1-Click opens Bill + 12-Month History table).'
-                },
-                {
-                    id: 'sepco',
-                    name: 'SEPCO (Sukkur)',
-                    type: 'pitc',
-                    url: 'https://bill.pitc.com.pk/sepcobill/general?refno=',
-                    historyUrl: 'https://bill.pitc.com.pk/sepcobill/general?refno=',
-                    hint: '14-digit Reference Number (1-Click opens Bill + 12-Month History table).'
-                },
-                {
-                    id: 'hesco',
-                    name: 'HESCO (Hyderabad)',
-                    type: 'pitc',
-                    url: 'https://bill.pitc.com.pk/hescobill/general?refno=',
-                    historyUrl: 'https://bill.pitc.com.pk/hescobill/general?refno=',
-                    hint: '14-digit Reference Number (1-Click opens Bill + 12-Month History table).'
-                },
-                {
-                    id: 'fesco',
-                    name: 'FESCO (Faisalabad)',
-                    type: 'pitc',
-                    url: 'https://bill.pitc.com.pk/fescobill/general?refno=',
-                    historyUrl: 'https://bill.pitc.com.pk/fescobill/general?refno=',
-                    hint: '14-digit Reference Number (1-Click opens Bill + 12-Month History table).'
-                },
-                {
-                    id: 'iesco',
-                    name: 'IESCO (Islamabad)',
-                    type: 'pitc',
-                    url: 'https://bill.pitc.com.pk/iescobill/general?refno=',
-                    historyUrl: 'https://bill.pitc.com.pk/iescobill/general?refno=',
-                    hint: '14-digit Reference Number (1-Click opens Bill + 12-Month History table).'
-                },
-                {
-                    id: 'gepco',
-                    name: 'GEPCO (Gujranwala)',
-                    type: 'pitc',
-                    url: 'https://bill.pitc.com.pk/gepcobill/general?refno=',
-                    historyUrl: 'https://bill.pitc.com.pk/gepcobill/general?refno=',
-                    hint: '14-digit Reference Number (1-Click opens Bill + 12-Month History table).'
-                },
-                {
-                    id: 'pesco',
-                    name: 'PESCO (Peshawar)',
-                    type: 'pitc',
-                    url: 'https://bill.pitc.com.pk/pescobill/general?refno=',
-                    historyUrl: 'https://bill.pitc.com.pk/pescobill/general?refno=',
-                    hint: '14-digit Reference Number (1-Click opens Bill + 12-Month History table).'
-                },
-                {
-                    id: 'qesco',
-                    name: 'QESCO (Quetta)',
-                    type: 'pitc',
-                    url: 'https://bill.pitc.com.pk/qescobill/general?refno=',
-                    historyUrl: 'https://bill.pitc.com.pk/qescobill/general?refno=',
-                    hint: '14-digit Reference Number (1-Click opens Bill + 12-Month History table).'
-                }
+                { id: 'ke', name: 'K-Electric (Karachi)', type: 'copy', url: 'https://www.ke.com.pk/customer-services/bill-history/', historyUrl: 'https://www.ke.com.pk/customer-services/bill-history/', hint: 'Enter 13-digit Account Number. (KE portal shows both Current Bill & 12-Month History)' },
+                { id: 'lesco', name: 'LESCO (Lahore)', type: 'pitc', url: 'https://bill.pitc.com.pk/lescobill/general?refno=', historyUrl: 'https://bill.pitc.com.pk/lescobill/general?refno=', hint: '14-digit Reference Number (1-Click opens Bill + 12-Month History table).' },
+                { id: 'mepco', name: 'MEPCO (Multan)', type: 'pitc', url: 'https://bill.pitc.com.pk/mepcobill/general?refno=', historyUrl: 'https://bill.pitc.com.pk/mepcobill/general?refno=', hint: '14-digit Reference Number (1-Click opens Bill + 12-Month History table).' },
+                { id: 'sepco', name: 'SEPCO (Sukkur)', type: 'pitc', url: 'https://bill.pitc.com.pk/sepcobill/general?refno=', historyUrl: 'https://bill.pitc.com.pk/sepcobill/general?refno=', hint: '14-digit Reference Number (1-Click opens Bill + 12-Month History table).' },
+                { id: 'hesco', name: 'HESCO (Hyderabad)', type: 'pitc', url: 'https://bill.pitc.com.pk/hescobill/general?refno=', historyUrl: 'https://bill.pitc.com.pk/hescobill/general?refno=', hint: '14-digit Reference Number (1-Click opens Bill + 12-Month History table).' },
+                { id: 'fesco', name: 'FESCO (Faisalabad)', type: 'pitc', url: 'https://bill.pitc.com.pk/fescobill/general?refno=', historyUrl: 'https://bill.pitc.com.pk/fescobill/general?refno=', hint: '14-digit Reference Number (1-Click opens Bill + 12-Month History table).' },
+                { id: 'iesco', name: 'IESCO (Islamabad)', type: 'pitc', url: 'https://bill.pitc.com.pk/iescobill/general?refno=', historyUrl: 'https://bill.pitc.com.pk/iescobill/general?refno=', hint: '14-digit Reference Number (1-Click opens Bill + 12-Month History table).' },
+                { id: 'gepco', name: 'GEPCO (Gujranwala)', type: 'pitc', url: 'https://bill.pitc.com.pk/gepcobill/general?refno=', historyUrl: 'https://bill.pitc.com.pk/gepcobill/general?refno=', hint: '14-digit Reference Number (1-Click opens Bill + 12-Month History table).' },
+                { id: 'pesco', name: 'PESCO (Peshawar)', type: 'pitc', url: 'https://bill.pitc.com.pk/pescobill/general?refno=', historyUrl: 'https://bill.pitc.com.pk/pescobill/general?refno=', hint: '14-digit Reference Number (1-Click opens Bill + 12-Month History table).' },
+                { id: 'qesco', name: 'QESCO (Quetta)', type: 'pitc', url: 'https://bill.pitc.com.pk/qescobill/general?refno=', historyUrl: 'https://bill.pitc.com.pk/qescobill/general?refno=', hint: '14-digit Reference Number (1-Click opens Bill + 12-Month History table).' }
             ],
             gas: [
-                {
-                    id: 'ssgc',
-                    name: 'SSGC (Sui Southern - Sindh & Balochistan)',
-                    type: 'copy',
-                    url: 'https://viewbill.ssgc.com.pk/web/',
-                    historyUrl: 'https://www.ssgc.com.pk/web/?page_id=111',
-                    hint: '10-digit Customer Number (Auto-copied to clipboard for instant paste).'
-                },
-                {
-                    id: 'sngpl',
-                    name: 'SNGPL (Sui Northern - Punjab & KPK)',
-                    type: 'copy',
-                    url: 'https://www.sngpl.com.pk/web/index.jsp?mdids=85',
-                    historyUrl: 'https://www.sngpl.com.pk/web/index.jsp?mdids=85',
-                    hint: '11-digit Account ID (Auto-copied to clipboard for instant paste).'
-                }
+                { id: 'ssgc', name: 'SSGC (Sui Southern - Sindh & Balochistan)', type: 'copy', url: 'https://viewbill.ssgc.com.pk/web/', historyUrl: 'https://www.ssgc.com.pk/web/?page_id=111', hint: '10-digit Customer Number (Auto-copied to clipboard for instant paste).' },
+                { id: 'sngpl', name: 'SNGPL (Sui Northern - Punjab & KPK)', type: 'copy', url: 'https://www.sngpl.com.pk/web/index.jsp?mdids=85', historyUrl: 'https://www.sngpl.com.pk/web/index.jsp?mdids=85', hint: '11-digit Account ID (Auto-copied to clipboard for instant paste).' }
             ],
             water: [
-                {
-                    id: 'kwsb',
-                    name: 'KWSC / KWSB (Karachi Water)',
-                    type: 'copy',
-                    url: 'https://www.kwsc.gos.pk/online-duplicate-bill',
-                    historyUrl: 'https://www.kwsc.gos.pk/online-duplicate-bill',
-                    hint: '11-digit Consumer Number (Auto-copied to clipboard).'
-                },
-                {
-                    id: 'wasal',
-                    name: 'WASA Lahore',
-                    type: 'copy',
-                    url: 'https://duplicatebill.wasa.punjab.gov.pk/',
-                    historyUrl: 'https://duplicatebill.wasa.punjab.gov.pk/',
-                    hint: '8-digit Account Number (Auto-copied to clipboard).'
-                },
-                {
-                    id: 'wasar',
-                    name: 'WASA Rawalpindi',
-                    type: 'copy',
-                    url: 'https://wasarwp.punjab.gov.pk/duplicate_bill',
-                    historyUrl: 'https://wasarwp.punjab.gov.pk/duplicate_bill',
-                    hint: 'Consumer Number (Auto-copied to clipboard).'
-                },
-                {
-                    id: 'wasaf',
-                    name: 'WASA Faisalabad',
-                    type: 'copy',
-                    url: 'https://wasafaisalabad.gop.pk/Home/DuplicateBill',
-                    historyUrl: 'https://wasafaisalabad.gop.pk/Home/DuplicateBill',
-                    hint: 'Consumer ID (Auto-copied to clipboard).'
-                }
+                { id: 'kwsb', name: 'KWSC / KWSB (Karachi Water)', type: 'copy', url: 'https://www.kwsc.gos.pk/online-duplicate-bill', historyUrl: 'https://www.kwsc.gos.pk/online-duplicate-bill', hint: '11-digit Consumer Number (Auto-copied to clipboard).' },
+                { id: 'wasal', name: 'WASA Lahore', type: 'copy', url: 'https://duplicatebill.wasa.punjab.gov.pk/', historyUrl: 'https://duplicatebill.wasa.punjab.gov.pk/', hint: '8-digit Account Number (Auto-copied to clipboard).' },
+                { id: 'wasar', name: 'WASA Rawalpindi', type: 'copy', url: 'https://wasarwp.punjab.gov.pk/duplicate_bill', historyUrl: 'https://wasarwp.punjab.gov.pk/duplicate_bill', hint: 'Consumer Number (Auto-copied to clipboard).' },
+                { id: 'wasaf', name: 'WASA Faisalabad', type: 'copy', url: 'https://wasafaisalabad.gop.pk/Home/DuplicateBill', historyUrl: 'https://wasafaisalabad.gop.pk/Home/DuplicateBill', hint: 'Consumer ID (Auto-copied to clipboard).' }
             ],
             internet: [
-                {
-                    id: 'ptcl',
-                    name: 'PTCL Landline / Broadband / Flash Fiber',
-                    type: 'copy',
-                    url: 'https://dbill.ptcl.net.pk/PTCLSearchInvoice.aspx',
-                    historyUrl: 'https://dbill.ptcl.net.pk/PTCLSearchInvoice.aspx',
-                    hint: '10-digit Account ID (Auto-copied; PTCL portal shows past invoices too).'
-                },
-                {
-                    id: 'nayatel',
-                    name: 'Nayatel Fiber',
-                    type: 'copy',
-                    url: 'https://customer.nayatel.com/',
-                    historyUrl: 'https://customer.nayatel.com/',
-                    hint: 'Nayatel User ID (Auto-copied to clipboard).'
-                },
-                {
-                    id: 'stormfiber',
-                    name: 'StormFiber',
-                    type: 'copy',
-                    url: 'https://my.stormfiber.com/',
-                    historyUrl: 'https://my.stormfiber.com/',
-                    hint: 'StormFiber Account ID (Auto-copied to clipboard).'
-                }
+                { id: 'ptcl', name: 'PTCL Landline / Broadband / Flash Fiber', type: 'copy', url: 'https://dbill.ptcl.net.pk/PTCLSearchInvoice.aspx', historyUrl: 'https://dbill.ptcl.net.pk/PTCLSearchInvoice.aspx', hint: '10-digit Account ID (Auto-copied; PTCL portal shows past invoices too).' },
+                { id: 'nayatel', name: 'Nayatel Fiber', type: 'copy', url: 'https://customer.nayatel.com/', historyUrl: 'https://customer.nayatel.com/', hint: 'Nayatel User ID (Auto-copied to clipboard).' },
+                { id: 'stormfiber', name: 'StormFiber', type: 'copy', url: 'https://my.stormfiber.com/', historyUrl: 'https://my.stormfiber.com/', hint: 'StormFiber Account ID (Auto-copied to clipboard).' }
             ]
         };
 
-        // SEO Blog Posts
+        // Blog Posts Database
         const blogPosts = [
             {
-                tag: "PDF & History Guide",
-                title: "How to Download 12 Months Previous Electricity & Gas Bills in PDF",
-                excerpt: "Need old utility bills for bank loans, visa applications, or landlord verification? Here is how to get 11-12 months billing records.",
+                slug: "protected-vs-unprotected-electricity-slabs",
+                category: "Electricity",
+                date: "Dec 2026",
+                readTime: "3 min read",
+                title: "200 Units Electricity Rule in Pakistan: How to Save Your Protected Status",
+                excerpt: "Crossing 200 units by even 1 unit removes your subsidy for 6 months. Learn how to calculate and control your monthly slab.",
                 content: `
-                    <h2>How to Access 11–12 Months Previous Utility Bills</h2>
-                    <p>Whether you are applying for a bank account, visa, or verifying past payments, downloading previous bills is simple:</p>
+                    <span class="blog-tag">Electricity • Dec 2026</span>
+                    <h2>200 Units Electricity Rule: Protected vs Unprotected Slabs</h2>
+                    <p>In Pakistan, domestic electricity consumers are divided into <strong>Protected</strong> and <strong>Unprotected</strong> categories under NEPRA rules.</p>
                     <ul>
-                        <li><strong>WAPDA / PITC Consumers (LESCO, MEPCO, SEPCO, FESCO, IESCO, HESCO):</strong> Every duplicate bill automatically includes a <strong>12-Month Billing & Reading History</strong> table at the bottom showing units consumed, bill amount, and payment status for the past year.</li>
-                        <li><strong>K-Electric Consumers:</strong> Click our <em>11-Month History</em> button to open KE's official Bill History portal where you can download individual PDFs for the last 12 months.</li>
-                        <li><strong>How to Save as PDF:</strong> Once your bill opens, press <strong>Ctrl + P</strong> on PC (or tap <strong>Share → Print → Save as PDF</strong> on Android/iPhone).</li>
+                        <li><strong>Protected Category (≤ 200 Units):</strong> If your monthly consumption stays at or below 200 units for 6 consecutive months, you pay heavily subsidized per-unit rates.</li>
+                        <li><strong>What Happens at 201 Units?</strong> Even if you consume 201 units once, your meter shifts to the Unprotected tariff for the next 6 months—nearly doubling your bill.</li>
+                        <li><strong>Action Tip:</strong> Check your meter reading every 10 days and use our <em>Bill Estimator</em> tool above to calculate your expected bill before the month ends.</li>
                     </ul>
                 `
             },
             {
-                tag: "Electricity Guide",
-                title: "How to Reduce K-Electric & WAPDA Bill: Protected vs Unprotected Slabs",
-                excerpt: "Crossing 200 units by just 1 unit can double your electricity bill for the next 6 months. Learn how to stay in the protected slab.",
+                slug: "download-12-months-previous-bills-pdf",
+                category: "Guides",
+                date: "Dec 2026",
+                readTime: "2 min read",
+                title: "How to Download 11–12 Months Previous Utility Bills in PDF",
+                excerpt: "Need past electricity or gas bills for bank verification, visa, or audit? Follow this 1-click method to save PDFs.",
                 content: `
-                    <h2>Protected vs Unprotected Electricity Slabs in Pakistan</h2>
-                    <p>Many consumers are shocked when their electricity bill suddenly jumps from Rs. 3,000 to Rs. 9,000. This happens due to the <strong>200-unit Protected Category rule</strong>.</p>
+                    <span class="blog-tag">Guides • Dec 2026</span>
+                    <h2>How to Download Previous 11–12 Months Utility Bills</h2>
+                    <p>Banks, embassies, and landlords often ask for 6 to 12 months of paid utility bill history. Here is how to get them free online:</p>
                     <ul>
-                        <li><strong>Protected Consumers:</strong> If your electricity usage stays at or below 200 units consistently for 6 months, you receive heavily subsidized rates.</li>
-                        <li><strong>The 201-Unit Trap:</strong> If you consume even 201 units in a single month, you lose Protected status for the next 6 consecutive months.</li>
-                        <li><strong>Pro Tip:</strong> Use our Bill Estimator above to test 200 units vs 201 units to see the exact difference!</li>
+                        <li><strong>WAPDA / PITC (LESCO, MEPCO, SEPCO, FESCO, IESCO, HESCO):</strong> Open your duplicate bill using our 1-Click Checker above and scroll to the bottom table—it lists your last 12 months of units, billed amounts, and payments.</li>
+                        <li><strong>K-Electric (KE):</strong> Click the <em>11-Month History</em> button in our tool to access KE's official Bill History portal and download past PDF bills.</li>
+                        <li><strong>Save as PDF:</strong> Press <strong>Ctrl + P</strong> on PC (or tap <strong>Share → Print → Save as PDF</strong> on mobile).</li>
                     </ul>
                 `
             },
             {
-                tag: "Consumer Rights",
-                title: "How to Fix Overbilling or Wrong Meter Reading Online in Pakistan",
-                excerpt: "Got an inflated bill with wrong meter units? Follow this step-by-step method to file a complaint and get a corrected bill.",
+                slug: "ssgc-sngpl-gas-bill-slabs-winter",
+                category: "Gas",
+                date: "Dec 2026",
+                readTime: "3 min read",
+                title: "SSGC & SNGPL Gas Bill Charges Explained: Protected vs Non-Protected",
+                excerpt: "Understand why gas fixed charges jump from Rs. 400 to Rs. 1,000+ and how HM3 consumption is billed.",
                 content: `
-                    <h2>Steps to Correct Wrong Meter Reading</h2>
-                    <p>Before paying an inflated bill, match the <strong>Present Reading</strong> printed on your duplicate bill with your actual meter:</p>
+                    <span class="blog-tag">Gas • Dec 2026</span>
+                    <h2>Understanding Sui Gas (SSGC & SNGPL) Domestic Slabs</h2>
+                    <p>OGRA determines your gas category based on your average consumption during the four winter months (November to February):</p>
                     <ul>
-                        <li><strong>Step 1:</strong> Take a clear photo of your meter showing the current reading and serial number.</li>
-                        <li><strong>Step 2:</strong> Download your duplicate bill from our tool above.</li>
-                        <li><strong>Step 3:</strong> Call 118 (Electricity) or 1199 (Gas) with your meter photo to get the bill corrected before the due date.</li>
+                        <li><strong>Protected Consumers:</strong> Average winter usage up to 0.9 HM3 pays Rs. 400 fixed charges plus lower volumetric slab rates.</li>
+                        <li><strong>Non-Protected Consumers:</strong> Usage exceeding 0.9 HM3 incurs Rs. 1,000 to Rs. 2,000 in fixed meter charges along with higher slab tariffs.</li>
                     </ul>
                 `
             }
         ];
 
         let currentCategory = 'electricity';
+        let activeBlogFilter = 'All';
 
         window.onload = () => {
             populateProviders('electricity');
             renderSavedBills();
             renderBlogs();
+            if (window.location.hash.startsWith('#post=')) {
+                const slug = window.location.hash.replace('#post=', '');
+                setTimeout(() => openModalBySlug(slug), 200);
+            }
         };
 
-        // Switch between Checker and Estimator
         function switchMode(mode) {
             const checkerPanel = document.getElementById('checkerPanel');
             const calculatorPanel = document.getElementById('calculatorPanel');
@@ -915,7 +827,6 @@
             }
         }
 
-        // 1-Click Action Handler (View Bill, Download PDF, or 11-Month History)
         function executeBillAction(actionType, savedCat = null, savedProvId = null, savedNum = null) {
             const cat = savedCat || currentCategory;
             const provId = savedProvId || document.getElementById('providerSelect').value;
@@ -932,7 +843,6 @@
             const provider = providers[cat].find(p => p.id === provId);
             if (!provider) return;
 
-            // Auto-save ID for future 1-click access
             if (!savedNum) {
                 saveBillToLocal(cat, provider.id, provider.name, cleanNum, label || provider.name.split(' ')[0]);
             }
@@ -950,7 +860,6 @@
                 }
                 window.open(fullUrl, '_blank');
             } else {
-                // Copy ID to clipboard & open target portal immediately
                 navigator.clipboard.writeText(cleanNum).catch(() => {});
                 if (actionType === 'pdf') {
                     showToast(`📋 ID "${cleanNum}" copied! Paste on portal & click Print / Download PDF.`);
@@ -963,7 +872,6 @@
             }
         }
 
-        // Calculator Field Labels
         function toggleCalcFields() {
             const util = document.getElementById('calcUtility').value;
             const unitsLabel = document.getElementById('unitsLabel');
@@ -984,7 +892,6 @@
             document.getElementById('resultBox').style.display = 'none';
         }
 
-        // Bill Estimation Logic
         function calculateEstimatedBill() {
             const util = document.getElementById('calcUtility').value;
             let category = document.getElementById('consumerCategory').value;
@@ -1160,30 +1067,47 @@
             renderSavedBills();
         }
 
+        function filterBlogs(category, btn) {
+            activeBlogFilter = category;
+            document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderBlogs();
+        }
+
         function renderBlogs() {
             const grid = document.getElementById('blogGrid');
             grid.innerHTML = '';
-            blogPosts.forEach((post, index) => {
+
+            const filtered = activeBlogFilter === 'All'
+                ? blogPosts
+                : blogPosts.filter(p => p.category === activeBlogFilter);
+
+            filtered.forEach(post => {
                 const card = document.createElement('article');
                 card.className = 'blog-card';
-                card.onclick = () => openModal(index);
+                card.onclick = () => openModalBySlug(post.slug);
                 card.innerHTML = `
-                    <span class="blog-tag">${post.tag}</span>
+                    <span class="blog-tag">${post.category}</span>
+                    <div class="blog-meta">${post.date} • ${post.readTime}</div>
                     <h3>${post.title}</h3>
                     <p>${post.excerpt}</p>
-                    <span class="read-more">Read Full Guide &rarr;</span>
+                    <span class="read-more">Read Full Article &rarr;</span>
                 `;
                 grid.appendChild(card);
             });
         }
 
-        function openModal(index) {
-            document.getElementById('modalBody').innerHTML = blogPosts[index].content;
+        function openModalBySlug(slug) {
+            const post = blogPosts.find(p => p.slug === slug);
+            if (!post) return;
+            document.getElementById('modalBody').innerHTML = post.content;
             document.getElementById('blogModal').style.display = 'block';
+            history.replaceState(null, '', '#post=' + slug);
         }
 
         function closeModal() {
             document.getElementById('blogModal').style.display = 'none';
+            history.replaceState(null, '', window.location.pathname);
         }
 
         window.onclick = function(e) {
